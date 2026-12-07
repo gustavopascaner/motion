@@ -1,4 +1,10 @@
-# Envato: licenciar y descargar la música original
+# Música: biblioteca local primero
+
+`envato.py search … music` busca **por defecto en la biblioteca local** (`~/Documents/Mister Robot/Biblioteca Envato/`, `indice.csv`; ruta en otra máquina: `BIBLIOTECA_ENVATO`): ~310 temas de Envato ya licenciados y bajados. Los filtros `--mood`, `--tempo` y `--genre` suman puntos (el mapa de abajo sirve igual) y cada candidato muestra su perfil de energía y cuántas veces se usó. `envato.py use` sobre una búsqueda `bib_…` copia el WAV a `Assets/Envato` y lo deja licenciado: **lo de abajo (licenciar y descargar) no aplica**.
+
+Solo si la biblioteca no tiene nada que sirva y la suscripción de Envato sigue activa: `search … --envato` y seguir esta guía.
+
+## Envato (solo con `--envato`): licenciar y descargar la música original
 
 La vista previa de Envato tiene marca de agua audible: siempre intentar entregar con el WAV original.
 

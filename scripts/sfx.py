@@ -12,7 +12,11 @@ if _o.name=='nt' and __name__=='__main__' and not _s.flags.utf8_mode: _s.exit(_s
 import array,json,math,os,re,subprocess,sys,tempfile,time
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 SK=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-BASE=os.path.join(SK,'assets','sfx','catalog.json')
+def _base():   # igual que sfxDir() de render.js: la propia si tiene WAV; si no, la de la skill edicion
+    c=[os.path.join(SK,'assets','sfx')]+[os.path.expanduser(f'~/{d}/skills/edicion/assets/sfx') for d in('.claude','.codex')]
+    has=lambda d:os.path.exists(os.path.join(d,'catalog.json')) and any(f.endswith('.wav') for x in os.listdir(d) if os.path.isdir(os.path.join(d,x)) for f in os.listdir(os.path.join(d,x)))
+    return os.path.join(next((d for d in c if has(d)),c[0]),'catalog.json')
+BASE=_base()
 LOCAL=os.path.expanduser('~/.config/motion/sfx');LCAT=os.path.join(LOCAL,'catalog.json')
 TARGET=-16.0;CEIL=-1.0;SR=48000
 
