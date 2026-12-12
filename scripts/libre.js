@@ -61,9 +61,29 @@ function resolveSfx(WD,list,max){const SD=sfxDir(),CAT=rj(path.join(SK,'assets',
   return out;}
 
 async function stills(WD){const P=prepare(WD);const br=await browser();try{const p=await page(br,P);
-  // recorrido completo (6 cuadros por segundo, sin capturar): errores y textos que quedan fuera del cuadro ≥ 5 muestras (~0,8 s; las entradas animadas no cuentan)
-  const scan=await p.evaluate(total=>{const e=[];for(let t=0;t<=total;t+=1/6){try{frame(t);}catch(x){e.push(`${t.toFixed(2)} s: ${x.message}`);if(e.length>5)break;}}
-    return {errs:e,warn:[...WARN].filter(([k,n])=>n>=5).map(([k])=>k),secs:SECTS.map(s=>({a:s.a,dur:s.dur,tr:s.tr}))};},P.total);
+  // recorrido completo (6 cuadros por segundo, sin capturar): errores, textos fuera del cuadro o chicos ≥ 5 muestras (~0,8 s; las
+  // entradas animadas no cuentan) y dirección: tramos casi quietos (se mide sin subtítulos ni grano), demasiado texto y tono oscuro
+  const scan=await p.evaluate((total,vend)=>{const e=[],q=document.createElement('canvas');q.width=54;q.height=Math.round(54*C.height/C.width);
+    const g=q.getContext('2d',{willReadFrequently:true}),quiet=[],busy=[],dt=1/6;let prev=null,st=0,sa=0,bn=0,ba=0,bm=0,dark=0,n=0;window.QUIET=true;
+    const endQ=t=>{if(st>=15&&sa<vend-.5)quiet.push([sa,Math.min(t,vend)]);st=0;},endB=t=>{if(bn>=6)busy.push([ba,t,bm]);bn=0;bm=0;};
+    for(let t=0;t<=total;t+=dt){try{frame(t);}catch(x){e.push(`${t.toFixed(2)} s: ${x.message}`);if(e.length>5)break;continue;}
+      g.drawImage(C,0,0,q.width,q.height);const d=g.getImageData(0,0,q.width,q.height).data;
+      if(prev){let s=0;for(let i=0;i<d.length;i+=4)s+=Math.abs(d[i]-prev[i])+Math.abs(d[i+1]-prev[i+1])+Math.abs(d[i+2]-prev[i+2]);
+        if(s/(d.length*.75)<.05){if(!st)sa=t-dt;st++;}else endQ(t-dt);}
+      prev=d;const nt=typeof NTXT==='number'?NTXT:0;if(nt>14){if(!bn)ba=t;bn++;bm=Math.max(bm,nt);}else endB(t);
+      if(toneAt(t)==='dark')dark++;n++;}
+    endQ(total);endB(total);window.QUIET=false;
+    return {errs:e,warn:[...WARN].filter(([k,n])=>n>=5).map(([k])=>k),secs:SECTS.map(s=>({a:s.a,dur:s.dur,tr:s.tr})),quiet,busy,dark:n?dark/n:0};},P.total,P.vo.voice_end);
+  // avisos de dirección (reference/movimiento.md): no frenan, pero hay que corregirlos o justificarlos en direccion.md
+  const dir=[],f1=x=>x.toFixed(1);
+  scan.quiet.forEach(([a,b])=>dir.push(`casi quieto ${f1(b-a)} s (de ${f1(a)} a ${f1(b)} s): que algo viva (respira, parpadea, cámara) o se vaya armando`));
+  scan.busy.forEach(([a,b,m])=>dir.push(`mucho texto en pantalla (${m} palabras, de ${f1(a)} a ${f1(b)} s): mostrar la idea, dejar solo la palabra clave`));
+  if(scan.dark>.35)dir.push(`fondo oscuro el ${Math.round(scan.dark*100)} % del video: predominan los claros (oscuro solo un momento)`);
+  const sc=scan.secs,trs=sc.slice(1).map(s=>s.tr);
+  sc.forEach((s,i)=>{const d=(sc[i+1]?sc[i+1].a:P.vo.voice_end)-s.a;if(d>14)dir.push(`sección ${i+1} dura ${f1(d)} s (de ${f1(s.a)} s): partirla o cambiar de lugar/encuadre adentro (4–12 s)`);});
+  if(trs.length>=3&&new Set(trs).size===1&&trs[0]!=='cut')dir.push(`todas las transiciones son '${trs[0]}': el mismo recurso en cada corte se vuelve presentación; variar o cortar en seco`);
+  if(trs.filter(x=>x==='fade').length>=3)dir.push(`${trs.filter(x=>x==='fade').length} transiciones 'fade': cambiar escenas enteras por opacidad es de presentación; usar transiciones físicas o match cut`);
+  if(P.total>20&&sc.length<Math.floor(P.vo.voice_end/14))dir.push(`${sc.length} secciones para ${f1(P.total)} s: faltan cambios de lugar (5–8 secciones por minuto)`);
   const tr=fs.existsSync(path.join(WD,'tratamiento.json'));
   let ts=opt.at&&opt.at!==true?String(opt.at).split(',').map(Number):[...P.vo.beats.map(b=>b.s+(b.e-b.s)*.6),...scan.secs.slice(1).map(s=>s.a+s.dur*.45),P.total-.2];
   ts=[...new Set(ts.map(t=>+Math.max(0,Math.min(P.total-.04,t)).toFixed(2)))].sort((a,b)=>a-b);
@@ -74,7 +94,12 @@ async function stills(WD){const P=prepare(WD);const br=await browser();try{const
   const said=t=>P.vo.words.filter(w=>w.s<=t+.4&&w.e>=t-.8).map(w=>w.w).join(' ');
   console.log(`${scan.secs.length} secciones · ${P.total.toFixed(1)} s · ${P.W}×${P.H}`);
   ts.forEach((t,i)=>console.log(`${String(i+1).padStart(2)}  ${t.toFixed(2).padStart(6)} s  ${said(t)}`));
-  scan.errs.forEach(e=>console.log('✗ '+e));scan.warn.forEach(w=>console.log('⚠️  '+w));if(!tr)console.log('⚠️  falta tratamiento.json (idea, mundo, protagonista, metaforas)');
+  scan.errs.forEach(e=>console.log('✗ '+e));scan.warn.forEach(w=>console.log('⚠️  '+w));
+  if(!tr)console.log('⚠️  falta tratamiento.json (idea, mundo, protagonista, metaforas, tecnica, huella)');
+  else{const t=rj(path.join(WD,'tratamiento.json')),h=path.join(HIST,(P.cfg.brand||'editorial')+'.json'),prev=fs.existsSync(h)?rj(h).filter(x=>x.work!==WD).slice(-1)[0]:null;
+    if(!t.tecnica||!t.huella)dir.push('tratamiento.json sin "tecnica" o "huella" (ver reference/movimiento.md)');
+    else if(prev&&prev.tecnica&&prev.tecnica===t.tecnica&&prev.huella===t.huella)dir.push(`misma técnica y huella que el video anterior de la marca (${prev.name}): cambiar el concepto o la estructura`);}
+  if(dir.length){console.log('Dirección:');dir.forEach(d=>console.log('⚠️  '+d));}
   console.log(`hoja: ${path.join(WD,'sheet.jpg')} (${ts.length} cuadros, en orden; ${cols} por fila)`);if(scan.errs.length)process.exitCode=1;}finally{await br.close();}}
 
 async function render(WD){const t0=Date.now(),P=prepare(WD),N=Math.ceil(P.total*P.fps),K=Math.max(1,Math.min(+(opt.par||8),os.cpus().length));
@@ -98,7 +123,7 @@ function log(WD){const cfg=rj(path.join(WD,'config.json')),f=path.join(WD,'trata
   const e={name:cfg.name,work:WD,date:new Date().toISOString().slice(0,10),...rj(f)};const i=all.findIndex(x=>x.work===WD);i>=0?all[i]=e:all.push(e);
   fs.writeFileSync(h,JSON.stringify(all,null,1));console.log(`✓ historial libre de ${cfg.brand}: ${all.length} video(s)`);}
 function history(slug){const h=path.join(HIST,slug+'.json');if(!fs.existsSync(h)){console.log(`(sin videos en modo libre para ${slug})`);return;}
-  rj(h).slice(-5).forEach(x=>console.log(`- ${x.date} ${x.name}: ${x.idea||''} · mundo: ${x.mundo||''} · protagonista: ${x.protagonista||''}`));}
+  rj(h).slice(-5).forEach(x=>console.log(`- ${x.date} ${x.name}: ${x.idea||''} · mundo: ${x.mundo||''} · protagonista: ${x.protagonista||''}${x.tecnica?' · técnica: '+x.tecnica:''}${x.huella?' · huella: '+x.huella:''}`));}
 
 const WD=cmd==='history'?null:path.resolve(WD0);
 ({init:async()=>{const P=prepare(WD,{kit:!!opt.kit});console.log(`✓ ${path.join(WD,'anim.js')} · ${P.W}×${P.H} · ${P.total.toFixed(1)} s · kit en ${P.LD}`);},

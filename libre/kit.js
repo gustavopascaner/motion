@@ -38,6 +38,8 @@ function tw(s,f='display',size=100,track=0){X.save();setF(f,size,track);const w=
 // txt(texto, x, y, {f, size, col, align, a, track}) — y = línea de base. Avisa si se sale del cuadro.
 function txt(s,x,y,o={}){const{f='display',size=100,col=COL.dark,align='left',a=1,track=0}=o;if(a<=0||!s)return;s=f==='display'&&UPPER?s.toUpperCase():s;
   X.save();X.globalAlpha*=a;setF(f,size,track);X.fillStyle=col;X.textAlign=align;X.textBaseline='alphabetic';
+  if(!TRANS&&a>.5){NTXT+=s.trim().split(/\s+/).length;const px=size*Math.abs(X.getTransform().a);   // palabras en pantalla y letra mínima (30 px en 1080)
+    if(px<30*U){const k=`texto chico (${Math.round(px/U)} px, mínimo 30): "${s}"`;if(!OUTF.has(k)){OUTF.add(k);WARN.set(k,(WARN.get(k)||0)+1);}}}
   if(!o.free&&!TRANS){const m=X.getTransform(),w=X.measureText(s).width*Math.abs(m.a),x0=m.a*x+m.e-(align==='center'?w/2:align==='right'?w:0);
     if(Math.abs(m.b)<1e-3&&Math.abs(m.a-1)<1e-3&&(x0<-2||x0+w>FW+2)){const k=`texto fuera del cuadro: "${s}"`;if(!OUTF.has(k)){OUTF.add(k);WARN.set(k,(WARN.get(k)||0)+1);}}}
   X.fillText(s,x,y);X.restore();}
@@ -73,6 +75,84 @@ function along(pts,step){const out=[];let acc=0;for(let i=1;i<pts.length;i++){co
 // cam([[t,cx,cy,zoom],…], t) → [cx,cy,z] interpolado con eio · withCam(c, fn): dibuja fn() en coordenadas de mundo
 function cam(keys,t){for(let i=0;i<keys.length-1;i++){const[a,x0,y0,z0]=keys[i],[b,x1,y1,z1]=keys[i+1];if(t<=b){const e=eio((t-a)/Math.max(.001,b-a));return[L(x0,x1,e),L(y0,y1,e),L(z0,z1,e)];}}return keys[keys.length-1].slice(1);}
 function withCam([cx,cy,z],fn,fy=.52){X.save();X.translate(FW/2,FH*fy);X.scale(z,z);X.translate(-cx,-cy);fn();X.restore();}
+
+// cam2(keys, t, {w, h, breath, fy}): como cam() pero viva y segura: respira ±1 % (breath) y, si se pasa el tamaño del mundo
+// (w, h), no deja ver sus bordes. Usar el mismo fy en withCam.
+function cam2(keys,t,o={}){let[cx,cy,z]=cam(keys,t);const fy=o.fy??.52;z*=1+(o.breath??.01)*Math.sin(t*.9);
+  if(o.w){const hw=FW/2/z;cx=o.w<=hw*2?o.w/2:cl(cx,hw,o.w-hw);}
+  if(o.h){const up=FH*fy/z,dn=FH*(1-fy)/z;cy=o.h<=up+dn?(up+o.h-dn)/2:cl(cy,up,o.h-dn);}
+  return[cx,cy,z];}
+// paralaje: par(c, k) → cámara para una capa a profundidad k (0 = fondo fijo · 1 = el mundo · >1 = primer plano, se mueve más)
+const par=([cx,cy,z],k,ox=FW/2,oy=FH*.52)=>[L(ox,cx,k),L(oy,cy,k),Math.max(.05,1+(z-1)*k)];
+// acercamiento lento 2D de toda una sección (3–5 %, lineal): push(t, inicio, duración, ()=>{…}, k)
+function push(t,a,d,fn,k=.04,cx=.5,cy=.5){const s=1+k*cl((t-a)/d);X.save();X.translate(FW*cx,FH*cy);X.scale(s,s);X.translate(-FW*cx,-FH*cy);fn();X.restore();}
+
+// ---------- entradas y salidas ----------
+// La entrada es más lenta que la salida (0,7–1,3 s contra 0,35–0,55 s). io(t, entra, sale, {in, out}) → {p, q, a, on}:
+// p = progreso de entrada (frena al llegar) · q = progreso de salida (acelera al irse) · a = opacidad · on = está en pantalla
+function io(t,a,b,o={}){const di=o.in||.9,p=eo(P(t,a,di)),q=b==null?0:ei(P(t,b,o.out||.45));return{p,q,a:cl(P(t,a,di*.45))*(1-q),on:t>=a&&q<1};}
+const stag=(i,step=.08)=>i*step;   // escalonado: at+stag(i)
+const eback=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};   // llega, se pasa apenas y vuelve
+const eexp=x=>{x=cl(x);return x>=1?1:1-Math.pow(2,-10*x);};                                    // arranca fuerte y se asienta largo
+
+// ---------- papel y recortes (collage editorial) ----------
+const lum=h=>{try{const[r,g,b]=hex(h);return(.2126*r+.7152*g+.0722*b)/255;}catch(e){return 1;}};
+// paper(color): fondo de papel con fibras fijas y bordes apenas más oscuros (en vez de bg() cuando el mundo es de papel)
+const PAPC=new Map();
+function paper(c=COL.light,o={}){bg(c);let cv=PAPC.get(c);
+  if(!cv){cv=document.createElement('canvas');const w=cv.width=Math.round(FW/3),h=cv.height=Math.round(FH/3),g=cv.getContext('2d'),r=rnd(o.seed||11),ink=lum(c)<.4?'#FFFFFF':COL.dark;
+    for(let i=0;i<1400;i++){g.fillStyle=rgba(ink,.025+.05*r());g.fillRect(r()*w,r()*h,1+r()*4,1);}
+    const gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.hypot(w,h)*.62);gr.addColorStop(0,rgba(COL.dark,0));gr.addColorStop(1,rgba(COL.dark,o.borde??.1));g.fillStyle=gr;g.fillRect(0,0,w,h);PAPC.set(c,cv);}
+  X.drawImage(cv,0,0,FW,FH);}
+// recorte de papel: borde blanco y sombra corrida desde UNA luz compartida (LUZ). cut(()=>{X.beginPath();…}, {col, borde, sombra, luz})
+const LUZ=[10,16];
+function cut(path,o={}){const b=(o.borde??5)*U,[dx,dy]=o.luz||LUZ,sa=o.sombra??.24,bc=o.bordeCol||'#FFFFFF';X.save();X.lineJoin='round';path();
+  if(sa>0){X.shadowColor=rgba(COL.dark,sa);X.shadowOffsetX=dx*U;X.shadowOffsetY=dy*U;X.shadowBlur=(o.blur??5)*U;}
+  X.fillStyle=b>0?bc:(o.col||COL.accent);X.fill();X.shadowColor='transparent';
+  if(b>0){X.strokeStyle=bc;X.lineWidth=b*2;X.stroke();X.fillStyle=o.col||COL.accent;X.fill();}X.restore();}
+// cinta de papel pegada (bordes en zigzag): tape(x, y, ancho, rot, color)
+function tape(x,y,w,rot=-.08,col=COL.accent2,a=.85){const h=w*.3,n=5,z=h*.1;X.save();X.translate(x,y);X.rotate(rot);X.globalAlpha*=a;X.fillStyle=col;X.beginPath();X.moveTo(-w/2,-h/2);X.lineTo(w/2,-h/2);
+  for(let i=1;i<=n*2;i++)X.lineTo(w/2-(i%2?z:0),-h/2+h*i/(n*2));for(let i=n*2-1;i>=0;i--)X.lineTo(-w/2+(i%2?z:0),-h/2+h*i/(n*2));X.closePath();X.fill();X.restore();}
+// trama de puntos de imprenta (sombra o acento): el punto crece en la dirección `ang`. Recortar antes con X.clip().
+function halftone(x,y,w,h,o={}){const st=(o.paso||22)*U,an=o.ang??Math.PI/4,ca=Math.cos(an),sa=Math.sin(an),[k0,k1]=o.de||[.05,.55];X.save();X.fillStyle=o.col||COL.dark;X.globalAlpha*=o.a??1;X.beginPath();
+  let j=0;for(let yy=y;yy<=y+h;yy+=st*.866,j++)for(let xx=x+(j%2?st/2:0);xx<=x+w;xx+=st){const g=cl(((xx-x)/w-.5)*ca+((yy-y)/h-.5)*sa+.5),r=st*.5*L(k0,k1,g);if(r>.4){X.moveTo(xx+r,yy);X.arc(xx,yy,r,0,TAU);}}
+  X.fill();X.restore();}
+// rótulo en tira (dato o nombre exacto, máx. 5 palabras), apenas torcido: label(s, x, y, p, {rot, size, bg, col})
+function label(s,x,y,p,o={}){if(p<=0)return;const size=o.size||64*U,f=o.f||'display',w=tw(s,f,size)+size*.9,h=size*1.5;
+  X.save();X.translate(x,y);X.rotate(o.rot??-.04);X.beginPath();X.rect(-w/2,-h/2,w*cl(p),h);X.clip();X.fillStyle=o.bg||COL.accent;X.fillRect(-w/2,-h/2,w,h);
+  txt(s,0,size*.36,{f,size,col:o.col||COL.light,align:'center',free:1});X.restore();}
+
+// ---------- trazo a mano ----------
+// curve(pts, n): suaviza una polilínea (pasa por todos los puntos) → puntos densos para trace(), sketch() o along()
+function curve(pts,n=12){if(pts.length<3)return pts.slice();const o=[],cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;for(let j=0;j<n;j++)o.push([cr(p0[0],p1[0],p2[0],p3[0],j/n),cr(p0[1],p1[1],p2[1],p3[1],j/n)]);}
+  o.push(pts[pts.length-1]);return o;}
+// sketch(pts, p, {col, w, wob, boil, t, seed, pres}): línea dibujada a mano hasta el progreso p. Pulso (wob, px), presión
+// (más fina en las puntas; pres:false la apaga) y, con boil:true y t, la línea "hierve" 8 veces por segundo sin cambiar de color.
+// El progreso va LINEAL (P(t,a,d) sin curva): una mano dibuja a velocidad pareja. Devuelve el largo.
+function sketch(pts,p,o={}){if(p<=0)return 0;const w=o.w||7*U,wob=(o.wob??2.2)*U,r=rnd((o.seed||3)+(o.boil?Math.floor((o.t||0)*(o.fps||8))*131:0)),q=[];let tot=0;
+  for(let i=1;i<pts.length;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.round(d/(14*U)));for(let j=0;j<n;j++)q.push([L(x0,x1,j/n),L(y0,y1,j/n)]);tot+=d;}
+  q.push(pts[pts.length-1]);const N=q.length,R=q.map(()=>[(r()-.5)*5*wob,(r()-.5)*5*wob,r()]),av=(i,c)=>{let s=0,n=0;for(let j=i-3;j<=i+3;j++)if(R[j]){s+=R[j][c];n++;}return s/n;},
+    J=R.map((_,i)=>[av(i,0),av(i,1),R[i][2]]),end=cl(p)*(N-1);   // pulso suave: el temblor se promedia entre vecinos
+  X.save();X.strokeStyle=o.col||COL.dark;X.lineCap='round';X.lineJoin='round';if(o.a!=null)X.globalAlpha*=o.a;
+  for(let i=0;i<end;i++){const k=Math.min(1,end-i),x0=q[i][0]+J[i][0],y0=q[i][1]+J[i][1];
+    X.lineWidth=o.pres===false?w:w*(.55+.45*Math.sin(Math.PI*(i+.5)/(N-1))+(J[i][2]-.5)*.22);
+    X.beginPath();X.moveTo(x0,y0);X.lineTo(L(x0,q[i+1][0]+J[i+1][0],k),L(y0,q[i+1][1]+J[i+1][1],k));X.stroke();}
+  X.restore();return tot;}
+// rayado de lápiz que va llenando un rectángulo (recortar antes con X.clip() para darle forma): hatch(x, y, w, h, p, {ang, paso, col, w})
+function hatch(x,y,w,h,p,o={}){if(p<=0)return;const st=(o.paso||18)*U,r=rnd(o.seed||5),d=Math.hypot(w,h),n=Math.ceil(d/st),m=n*cl(p);
+  X.save();X.translate(x+w/2,y+h/2);X.rotate(o.ang??-.9);X.strokeStyle=o.col||COL.dark;X.lineWidth=o.w||3*U;X.lineCap='round';X.globalAlpha*=o.a??.7;X.beginPath();
+  for(let i=0;i<n;i++){const j1=r(),j2=r(),j3=r(),j4=r();if(i>=m)continue;const k=cl(m-i),yy=-d/2+i*st+(j1-.5)*st*.3,a=-d/2+j2*d*.06,b=d/2-j3*d*.06;X.moveTo(a,yy);X.lineTo(L(a,b,k),yy+(j4-.5)*5*U);}
+  X.stroke();X.restore();}
+
+// ---------- fondos vivos (un solo tipo por video, bien suave: el fondo no compite con el protagonista) ----------
+// cuadrícula que respira (técnico): bgGrid(t, {paso, col, T})
+function bgGrid(t,o={}){const st=(o.paso||90)*U,s=1+.04*(.5+.5*Math.sin(t*TAU/(o.T||8)));X.save();X.translate(FW/2,FH/2);X.scale(s,s);X.translate(-FW/2,-FH/2);
+  X.strokeStyle=o.col||rgba(COL.dark,.07);X.lineWidth=(o.w||2)*U;X.beginPath();for(let x=(FW/2)%st-st;x<=FW+st;x+=st){X.moveTo(x,-st);X.lineTo(x,FH+st);}
+  for(let y=(FH/2)%st-st;y<=FH+st;y+=st){X.moveTo(-st,y);X.lineTo(FW+st,y);}X.stroke();X.restore();}
+// 2 a 4 manchas de color que derivan unos 60 px (amigable): bgBlobs(t, [colores], {seed})
+function bgBlobs(t,cols,o={}){const r=rnd(o.seed||9);cols.forEach(c=>{const x=FW*(.15+.7*r()),y=FH*(.1+.6*r()),R=FW*(.26+.2*r()),ph=r()*TAU;
+  X.fillStyle=c;X.beginPath();blob(x+Math.cos(t*.35+ph)*60*U,y+Math.sin(t*.28+ph)*60*U,R,t*.5+ph,.06);X.fill();});}
 
 // ---------- secciones y transiciones ----------
 // SEC(inicio, draw(T), {tr, bg, tone}) — tr: 'up' | 'left' | 'right' | 'down' (hoja de papel que entra) · 'iris' · 'fade' · 'cut'
@@ -113,14 +193,16 @@ function captions(T){if(!CAP.on)return;const c=CHUNKS.find(c=>T>=c.s&&T<c.e);if(
 // ---------- grano de papel ----------
 const NZ=document.createElement('canvas');NZ.width=NZ.height=256;{const g=NZ.getContext('2d'),im=g.createImageData(256,256),r=rnd(7);
   for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);}
-let PAT=null;function grain(T){if((BR.style||{}).grain===false||DATA.cfg.grain===false)return;if(!PAT)PAT=X.createPattern(NZ,'repeat');const f=Math.floor(T*30);
+// el grano salta 12 veces por segundo (no en cada cuadro): se siente papel, no ruido de video
+let PAT=null;function grain(T){if((BR.style||{}).grain===false||DATA.cfg.grain===false)return;if(!PAT)PAT=X.createPattern(NZ,'repeat');const f=Math.floor(T*12);
   X.save();X.globalAlpha=.05;X.globalCompositeOperation='overlay';X.translate(-((f*97)%256),-((f*57)%256));X.fillStyle=PAT;X.fillRect(0,0,FW+256,FH+256);X.restore();}
 
 // ---------- cuadro ----------
 const OUTF=new Set();   // textos fuera del cuadro en este cuadro (cada uno cuenta una vez por cuadro)
-function frame(T){OUTF.clear();X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.letterSpacing='0px';
+let NTXT=0;             // palabras escritas en este cuadro (libre.js stills avisa si hay demasiado texto)
+function frame(T){OUTF.clear();NTXT=0;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.letterSpacing='0px';
   if(!SECTS.length)throw new Error('anim.js no definió secciones con SEC()');drawSections(T);
-  if(typeof OVERLAY==='function')OVERLAY(T);captions(T);grain(T);}
+  if(typeof OVERLAY==='function')OVERLAY(T);if(window.QUIET)return;captions(T);grain(T);}   // QUIET: libre.js mide el movimiento sin subtítulos ni grano
 window.ERR=null;window.onerror=(m,src,line)=>{window.ERR=`${m} (${(src||'').split('/').pop()}:${line})`;};
 window.addEventListener('load',()=>{if(window.ERR)return;const fl=['display','body','bold','mono'].map(k=>FONT[k](100));
   Promise.all(fl.map(f=>document.fonts.load(f))).then(()=>{try{frame(0);window.READY=true;}catch(e){window.ERR=String(e.stack||e);}});});

@@ -1,6 +1,7 @@
 // <NAME> · anim.js del modo libre. Todo lo propio de este video: su mundo, su protagonista y sus secciones.
 // API del kit (libre/kit.js, ver reference/libre.md): W('palabra',desde) · B('b03') · P eo eio spr blinkAt · txt rise write marker kicker pill
-// bg blob trace along · cam withCam · SEC(inicio, draw, {tr, bg, tone}) · sfx(spec, t) · COL.light/dark/accent/accent2/mute · tint() rgba() · FW FH U
+// bg blob trace along curve · paper cut tape halftone label · sketch hatch · bgGrid bgBlobs · io stag eback eexp · cam cam2 par push withCam · SEC(inicio, draw, {tr, bg, tone}) · sfx(spec, t) · COL.light/dark/accent/accent2/mute · tint() rgba() · FW FH U
+// Oficio (reference/movimiento.md): una técnica por video · entra lento (0,7–1,3 s) y sale rápido (0,35–0,55 s) · cámara con motivo · un solo énfasis.
 // Reglas: función pura de T · fondos claros predominan · mostrar lo que dice la voz (no escribirlo) · el protagonista reaparece y se transforma.
 
 // ---------- personajes y objetos de este video ----------

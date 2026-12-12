@@ -54,5 +54,17 @@ if HOME="$T/home" node "$SK/scripts/libre.js" init "$L" > "$T/li.txt" 2>&1 && HO
 else bad "modo libre: init/stills"; cat "$T/li.txt" "$T/ls.txt"; fi
 printf "function S(T){bg(COL.light);txt('ESTE TÍTULO ES DEMASIADO LARGO PARA EL CUADRO',90,400,{size:140});}\nSEC(0,S);\n" > "$L/anim.js"
 HOME="$T/home" node "$SK/scripts/libre.js" stills "$L" --at=1 > "$T/lw.txt" 2>&1; grep -q 'fuera del cuadro' "$T/lw.txt" && ok "modo libre: avisa textos fuera del cuadro" || { bad "modo libre: no avisó texto fuera del cuadro"; cat "$T/lw.txt"; }
+# 7 · modo libre: papel, recortes, trazo y cámara nuevos dibujan sin error; stills avisa lo quieto y el texto chico
+cat > "$L/anim.js" <<'JS'
+function S1(T){paper(COL.light);const c=cam2([[0,FW/2,FH/2,1],[4,FW,FH/2,1.4]],T,{w:FW*2,h:FH});withCam(par(c,.4),()=>bgBlobs(T,[tint(COL.light,COL.accent,.2)]));
+  withCam(c,()=>{cut(()=>{X.beginPath();X.rect(300,700,400,400);},{col:COL.accent});X.save();X.beginPath();X.rect(300,700,400,400);X.clip();halftone(300,700,400,400);hatch(300,700,400,400,P(T,1,2));X.restore();
+    tape(500,700,200);sketch(curve([[200,1300],[600,1500],[1400,1300]]),P(T,.5,3),{boil:true,t:T});});const e=io(T,.3,5);label('48 horas',FW/2,300,e.p*(1-e.q));}
+function S2(T){push(T,6,6,()=>{bg(COL.light);bgGrid(T);});txt('chica',90,300,{f:'body',size:20});}
+function S3(T){bg(COL.light);X.fillStyle=COL.accent;X.fillRect(300,600,400,400);}
+SEC(0,S1);SEC(6,S2,{tr:'cut'});SEC(12,S3,{tr:'cut'});
+JS
+HOME="$T/home" node "$SK/scripts/libre.js" stills "$L" --at=1,3,8 > "$T/l7.txt" 2>&1
+if ! grep -q '✗' "$T/l7.txt" && grep -q 'casi quieto' "$T/l7.txt" && grep -q 'texto chico' "$T/l7.txt" && ! grep -q 'casi quieto.*de 0\.' "$T/l7.txt"; then ok "modo libre: kit de papel/trazo/cámara y avisos de dirección"
+else bad "modo libre: kit nuevo o avisos de dirección"; cat "$T/l7.txt"; fi
 
 echo; [ $fail = 0 ] && echo "Todo bien ✓" || echo "Hay fallas ✗"; exit $fail
