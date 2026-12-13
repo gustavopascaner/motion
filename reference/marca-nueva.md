@@ -13,3 +13,5 @@ Armado:
 4. Muestra: `node $SK/scripts/render.js --brand-preview=<slug> --out=<work>/marca.jpg --format=<formato>` → mirar la imagen y mostrársela al usuario; confirmar antes de seguir (es rápido de ajustar).
 
 La marca queda guardada para la próxima, y también la usa la skill **edicion** (`/edicion` la detecta o la pregunta al empezar y aplica sus colores, tipografías y subtítulos a los motion graphics; ahí no lleva logo). Si una marca tiene que fijar tokens de diseño en todos sus videos: `brand.json` → `"design": {"lock": {…}}` (mismas claves que `look.json`, ver `escenas.md`).
+
+**Motor de los videos de la marca** (opcional): `$PY $SK/scripts/brand.py modo <slug> <placas|libre|bang|dibujo> [estilo]` guarda `brand.json` → `"motion"`; si no se fija, cada video usa el de `prefs.json`. Para `dibujo`, el estilo es un slug de `dibujo-estilos.md`.

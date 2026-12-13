@@ -18,6 +18,7 @@ if [ -d "/Applications/Google Chrome.app" ] || [ -n "$CHROME" ]; then ok "Google
 info "Entorno de Python para la voz (edge-tts)..."
 [ -x "$SK/.venv/bin/python" ] || python3 -m venv "$SK/.venv"
 "$SK/.venv/bin/pip" install -q --upgrade pip edge-tts && ok "edge-tts"
+"$SK/.venv/bin/pip" install -q numpy Pillow && ok "numpy y Pillow (motor dibujo)"
 KF="$HOME/.config/motion/elevenlabs_key"
 if [ -s "$KF" ]; then ok "Clave de ElevenLabs ya guardada"
 elif [ -t 0 ]; then printf "Clave de ElevenLabs (opcional, voz más natural; Enter para saltear): "; read -rs EK; echo

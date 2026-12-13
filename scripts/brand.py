@@ -9,6 +9,8 @@ uso: $PY brand.py list                       → marcas guardadas
      $PY brand.py detect <carpeta>           → marca de esa carpeta (archivo .marca, videos anteriores de motion o edicion, nombre de carpeta);
                                                exit 2 si no hay
      $PY brand.py remember <carpeta> <marca> → guarda .marca en la carpeta (la misma que lee la skill edicion)
+     $PY brand.py modo <marca>               → motor y estilo de los videos de la marca (brand.json → "motion"; si no hay, el de prefs.json)
+     $PY brand.py modo <marca> <placas|libre|bang|dibujo> [estilo]   → lo guarda (estilo: slug de reference/dibujo-estilos.md o starter de bang)
 Para crear una marca: escribir ~/.config/motion/brands/<marca>/brand.json (copiar brands/editorial/brand.json) con solo "family" en cada
 tipografía (sin "files") y correr setup. Después: node scripts/render.js --brand-preview=<marca> --out=<png>
 """
@@ -147,6 +149,22 @@ def remember(d,slug):
     d=d if os.path.isdir(d) else os.path.dirname(os.path.abspath(d))
     open(os.path.join(d,'.marca'),'w').write(slug+'\n');print(f'✓ {os.path.join(d,".marca")} → {slug}')
 
+MODOS=('placas','libre','bang','dibujo')
+def modo(slug,m=None,estilo=None):
+    p=os.path.join(bdir(slug),'brand.json')
+    if not os.path.exists(p): sys.exit(f'✗ no existe la marca "{slug}"')
+    b=json.load(open(p))
+    if m is None:
+        x=b.get('motion') or {}
+        if x.get('modo'): print(f"{x['modo']}\t{x.get('estilo','')}\tmarca");return
+        try: pm=json.load(open(os.path.expanduser('~/.config/motion/prefs.json'))).get('modo')
+        except Exception: pm=None
+        print(f"{pm or 'placas'}\t\t{'prefs' if pm else 'default'}");return
+    if m not in MODOS: sys.exit(f'✗ modo "{m}": tiene que ser uno de {", ".join(MODOS)}')
+    x={'modo':m}
+    if estilo: x['estilo']=estilo
+    b['motion']=x;open(p,'w').write(json.dumps(b,ensure_ascii=False,indent=1)+'\n');print(f"✓ {slug}: modo {m}{' · estilo '+estilo if estilo else ''}")
+
 if __name__=='__main__':
     a=sys.argv[1:]
     if not a or a[0] in('-h','--help'): print(__doc__)
@@ -165,5 +183,6 @@ if __name__=='__main__':
         if not r: print('(sin marca detectada)');sys.exit(2)
         print(f'{r[0]}\t{r[1]}')
     elif a[0]=='remember': remember(a[1],a[2])
+    elif a[0]=='modo': modo(*a[1:4])
     elif a[0]=='fonts':
         for n,*f in PAIRS: print(f'{n:22s} títulos {f[0]} · texto {f[1]} · etiquetas {f[2]} · acento {f[3]}')
