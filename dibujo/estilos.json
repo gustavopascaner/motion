@@ -1,0 +1,1003 @@
+[
+ {
+  "slug": "inkpaint",
+  "modulo": "inkpaint",
+  "clase": "Painting",
+  "nombre": "Ink wash (水墨)",
+  "ejemplos": [
+   "bawansiqian.py",
+   "moon_river.py"
+  ],
+  "desc": "Tinta china sobre papel de arroz: aguadas con niebla, pincel seco, montañas, pinos y barcas",
+  "sirve": "paisaje, calma, introspección, bienestar",
+  "notas": "títulos y sello en chino (cjk_font): no usar title/seal o pasar texto propio"
+ },
+ {
+  "slug": "watercolor",
+  "modulo": "watercolor",
+  "clase": "Watercolor",
+  "nombre": "Watercolour",
+  "ejemplos": [
+   "watercolor_autumn.py",
+   "watercolor_washes.py"
+  ],
+  "desc": "Acuarela: veladuras transparentes, bordes húmedos, granulación y floraciones",
+  "sirve": "salud, emociones, naturaleza, tono cálido",
+  "notas": "tiene título en chino (cjk_font): no llamarlo"
+ },
+ {
+  "slug": "papercut",
+  "modulo": "papercut",
+  "clase": "Collage",
+  "nombre": "Paper collage",
+  "ejemplos": [
+   "papercut_balloons.py"
+  ],
+  "desc": "Collage de papel recortado/rasgado con borde fibroso, sombras y caritas",
+  "sirve": "infancia, familia, explicativos amables",
+  "notas": "tiene título en chino (cjk_font); caritas pueden quedar infantiles"
+ },
+ {
+  "slug": "colorpencil",
+  "modulo": "colorpencil",
+  "clase": "ColorPencil",
+  "nombre": "Coloured pencil (Korean style)",
+  "ejemplos": [
+   "colorpencil_dessert.py"
+  ],
+  "desc": "Lápiz de color estilo coreano: rayado corto, cera sobre el grano, pastel suave",
+  "sirve": "postres, cuidado, bienestar, vida cotidiana",
+  "notas": "título en chino (cjk_font)"
+ },
+ {
+  "slug": "anime",
+  "modulo": "anime",
+  "clase": "Anime",
+  "nombre": "Anime (Japanese)",
+  "ejemplos": [
+   "anime_summer.py"
+  ],
+  "desc": "Anime japonés: cielos degradé, cúmulos con sombra en medialuna, rayos de sol",
+  "sirve": "juventud, verano, aspiracional",
+  "notas": ""
+ },
+ {
+  "slug": "editorial",
+  "modulo": "editorial",
+  "clase": "Editorial",
+  "nombre": "Editorial (risograph)",
+  "ejemplos": [
+   "editorial_ideas.py"
+  ],
+  "desc": "Editorial risograph: 4–5 tintas planas con grano, sobreimpresión, medio tono, línea temblorosa",
+  "sirve": "salud, psicología, explicativos adultos, marcas sobrias",
+  "notas": "rápido; se adapta perfecto a la paleta de marca"
+ },
+ {
+  "slug": "oilpaint",
+  "modulo": "oilpaint",
+  "clase": "OilPainting",
+  "nombre": "Impasto oil",
+  "ejemplos": [
+   "oil_wheatfield.py"
+  ],
+  "desc": "Óleo empastado: miles de pinceladas que siguen un campo de flujo, relieve iluminado",
+  "sirve": "arte, emoción intensa, paisajes",
+  "notas": "lento (miles de trazos)"
+ },
+ {
+  "slug": "ukiyoe",
+  "modulo": "ukiyoe",
+  "clase": "Ukiyoe",
+  "nombre": "Ukiyo-e woodblock",
+  "ejemplos": [
+   "ukiyoe_fuji.py"
+  ],
+  "desc": "Grabado ukiyo-e: tacos por color, bokashi, contorno negro, olas seigaiha",
+  "sirve": "Japón, viajes, tradición",
+  "notas": "cartela y sello en chino/japonés: desactivar"
+ },
+ {
+  "slug": "pixelart",
+  "modulo": "pixelart",
+  "clase": "PixelArt",
+  "nombre": "Pixel art",
+  "ejemplos": [
+   "pixel_rainy_cafe.py"
+  ],
+  "desc": "Pixel art 320×180 con paleta limitada y tramado Bayer, ampliado ×6",
+  "sirve": "tecnología, gaming, nostalgia",
+  "notas": "resolución fija baja (320×180): reescalar al formato"
+ },
+ {
+  "slug": "clay",
+  "modulo": "clay",
+  "clase": "Clay",
+  "nombre": "Stop-motion clay",
+  "ejemplos": [
+   "clay_lighthouse.py"
+  ],
+  "desc": "Plastilina stop-motion: mapa de alturas con huellas, iluminado como foto de set",
+  "sirve": "infancia, humor, producto amigable",
+  "notas": "lento (iluminación de alturas)"
+ },
+ {
+  "slug": "cyanotype",
+  "modulo": "cyanotype",
+  "clase": "Cyanotype",
+  "nombre": "Cyanotype (sun print)",
+  "ejemplos": [
+   "cyanotype_botanicals.py"
+  ],
+  "desc": "Cianotipia: siluetas botánicas en azul de Prusia por exposición solar",
+  "sirve": "botánica, ciencia, calma",
+  "notas": "paleta fija azul"
+ },
+ {
+  "slug": "stitch",
+  "modulo": "stitch",
+  "clase": "Stitch",
+  "nombre": "Cross-stitch embroidery",
+  "ejemplos": [
+   "stitch_sampler.py"
+  ],
+  "desc": "Punto cruz sobre tela Aida con pespunte, satén y nudos",
+  "sirve": "hogar, artesanía, abuelas, calidez",
+  "notas": "grilla de puntadas: detalles chicos se pierden"
+ },
+ {
+  "slug": "panel",
+  "modulo": "panel",
+  "clase": "Panel",
+  "nombre": "Vintage instrument panel",
+  "ejemplos": [
+   "panel_radio.py"
+  ],
+  "desc": "Frente de instrumento de los 60: teca, aluminio cepillado, perillas, diales",
+  "sirve": "audio, tecnología retro, datos",
+  "notas": "lento-medio"
+ },
+ {
+  "slug": "sticker",
+  "modulo": "sticker",
+  "clase": "Sticker",
+  "nombre": "Sticker collage × receipt",
+  "ejemplos": [
+   "sticker_market.py"
+  ],
+  "desc": "Collage de stickers de vinilo troquelados, tickets térmicos y washi tape",
+  "sirve": "listas, compras, juventud, marketing",
+  "notas": "muchos objetos chicos"
+ },
+ {
+  "slug": "notebook",
+  "modulo": "notebook",
+  "clase": "Notebook",
+  "nombre": "Lab notebook × stickers",
+  "ejemplos": [
+   "notebook_brewing.py"
+  ],
+  "desc": "Cuaderno de laboratorio: hoja cuadriculada, gráficos en lápiz, resaltador, post-its",
+  "sirve": "ciencia, estudio, procesos, datos",
+  "notas": ""
+ },
+ {
+  "slug": "chalk",
+  "modulo": "chalk",
+  "clase": "Chalkboard",
+  "nombre": "Chalkboard",
+  "ejemplos": [
+   "chalk_lesson.py"
+  ],
+  "desc": "Pizarrón verde con tiza, borrador y diagramas",
+  "sirve": "educación, explicar conceptos, clases",
+  "notas": "paleta fija (pizarra verde)"
+ },
+ {
+  "slug": "cyberpunk",
+  "modulo": "cyberpunk",
+  "clase": "Cyberpunk",
+  "nombre": "Cyberpunk",
+  "ejemplos": [
+   "cyberpunk_neon_street.py"
+  ],
+  "desc": "Calle cyberpunk nocturna con neones, hologramas y piso mojado",
+  "sirve": "tecnología, futuro, nocturno",
+  "notas": "lento (render HDR con z-buffer); oscuro"
+ },
+ {
+  "slug": "cartoon",
+  "modulo": "cartoon",
+  "clase": "Cartoon",
+  "nombre": "Hand-drawn cartoon",
+  "ejemplos": [
+   "cartoon_toaster.py"
+  ],
+  "desc": "Dibujo animado a mano: lápiz azul, tinta de pincel, color plano y sombra cel",
+  "sirve": "humor, personajes, explicativos",
+  "notas": "trae \"boil\" de línea entre cuadros (animación propia de la tinta)"
+ },
+ {
+  "slug": "isometric",
+  "modulo": "isometric",
+  "clase": "Isometric",
+  "nombre": "Isometric 2.5D",
+  "ejemplos": [
+   "isometric_weather_island.py"
+  ],
+  "desc": "Isométrico 2.5D: maquetas trazadas con un sol, tarjetas flotantes",
+  "sirve": "procesos, sistemas, ciudades, datos",
+  "notas": "lento (trazado de rayos)"
+ },
+ {
+  "slug": "lineart",
+  "modulo": "lineart",
+  "clase": "LineArt",
+  "nombre": "Continuous line art",
+  "ejemplos": [
+   "lineart_paper_plane.py"
+  ],
+  "desc": "Dibujo de una sola línea continua con un color de acento",
+  "sirve": "minimalismo, ideas, recorridos",
+  "notas": "título en chino (cjk_font)"
+ },
+ {
+  "slug": "soft3d",
+  "modulo": "soft3d",
+  "clase": "Soft3D",
+  "nombre": "Soft 3D",
+  "ejemplos": [
+   "soft3d_rise.py"
+  ],
+  "desc": "3D suave: mar de bolitas color caramelo y letras infladas con profundidad de campo",
+  "sirve": "producto, celebración, tecnología amable",
+  "notas": "lento (trazado de rayos)"
+ },
+ {
+  "slug": "morph",
+  "modulo": "morph",
+  "clase": "Morph",
+  "nombre": "Shape morph",
+  "ejemplos": [
+   "morph_water_cycle.py"
+  ],
+  "desc": "Animación de formas: un contorno que se transforma en otro con estela",
+  "sirve": "procesos, transformaciones, ciclos",
+  "notas": "animación propia (morph entre contornos)"
+ },
+ {
+  "slug": "newscollage",
+  "modulo": "newscollage",
+  "clase": "NewsCollage",
+  "nombre": "Newspaper collage",
+  "ejemplos": [
+   "newscollage_curiosity.py"
+  ],
+  "desc": "Collage de diarios: kraft, papel de diario rasgado, fotos de medio tono, letras de rescate",
+  "sirve": "opinión, noticias, curiosidad",
+  "notas": "texto de diario inventado (pseudo-texto)"
+ },
+ {
+  "slug": "aurora",
+  "modulo": "aurora",
+  "clase": "Aurora",
+  "nombre": "Aurora glassmorphism",
+  "ejemplos": [
+   "aurora_morning.py"
+  ],
+  "desc": "Glassmorphism: degradés difusos y tarjetas de vidrio esmerilado",
+  "sirve": "apps, tecnología, planes",
+  "notas": "título en chino (cjk_font); interfaz más que ilustración"
+ },
+ {
+  "slug": "bauhaus",
+  "modulo": "bauhaus",
+  "clase": "Bauhaus",
+  "nombre": "Bauhaus geometric",
+  "ejemplos": [
+   "bauhaus_form_colour.py"
+  ],
+  "desc": "Bauhaus: geometría en colores primarios, serigrafía",
+  "sirve": "diseño, arte, estructura",
+  "notas": "paleta primaria fija"
+ },
+ {
+  "slug": "synthwave",
+  "modulo": "synthwave",
+  "clase": "Synthwave",
+  "nombre": "Retro synthwave",
+  "ejemplos": [
+   "synthwave_coastline.py"
+  ],
+  "desc": "Synthwave 80s: sol cortado, grilla de neón, cromo, VHS",
+  "sirve": "nostalgia, música, noche",
+  "notas": "oscuro"
+ },
+ {
+  "slug": "perler",
+  "modulo": "perler",
+  "clase": "Perler",
+  "nombre": "Perler beads",
+  "ejemplos": [
+   "perler_strawberry_coaster.py"
+  ],
+  "desc": "Hama/perler: cuentas de plástico fundidas en tablero",
+  "sirve": "manualidades, infancia, gaming",
+  "notas": "lento"
+ },
+ {
+  "slug": "petroglyph",
+  "modulo": "petroglyph",
+  "clase": "Petroglyph",
+  "nombre": "Petroglyph",
+  "ejemplos": [
+   "petroglyph_migration.py"
+  ],
+  "desc": "Petroglifo: figuras picadas en piedra con barniz de desierto",
+  "sirve": "historia, origen, antropología",
+  "notas": "lento; paleta piedra"
+ },
+ {
+  "slug": "tomb",
+  "modulo": "tomb",
+  "clase": "TombPainting",
+  "nombre": "Egyptian tomb painting",
+  "ejemplos": [
+   "tomb_harvest.py"
+  ],
+  "desc": "Pintura de tumba egipcia: estuco, cuadrícula roja, frisos, jeroglíficos",
+  "sirve": "historia, narración por etapas",
+  "notas": "lento; jeroglíficos decorativos"
+ },
+ {
+  "slug": "mosaic",
+  "modulo": "mosaic",
+  "clase": "Mosaic",
+  "nombre": "Roman mosaic",
+  "ejemplos": [
+   "mosaic_harbor.py"
+  ],
+  "desc": "Mosaico romano de teselas que siguen el contorno",
+  "sirve": "historia, arte clásico",
+  "notas": "lento"
+ },
+ {
+  "slug": "stainedglass",
+  "modulo": "stainedglass",
+  "clase": "StainedGlass",
+  "nombre": "Stained glass",
+  "ejemplos": [
+   "stainedglass_seasons.py"
+  ],
+  "desc": "Vitral gótico con plomos, grisalla y luz transmitida",
+  "sirve": "espiritualidad, celebración, luz",
+  "notas": "lento; detalles finos difíciles"
+ },
+ {
+  "slug": "illuminated",
+  "modulo": "illuminated",
+  "clase": "Illuminated",
+  "nombre": "Illuminated manuscript",
+  "ejemplos": [
+   "illuminated_starchart.py"
+  ],
+  "desc": "Manuscrito iluminado: pergamino, gótica a pluma, iniciales de oro",
+  "sirve": "historia, solemnidad",
+  "notas": "texto en latín/gótica; lento"
+ },
+ {
+  "slug": "codex",
+  "modulo": "codex",
+  "clase": "Codex",
+  "nombre": "Leonardo codex",
+  "ejemplos": [
+   "codex_ornithopter.py"
+  ],
+  "desc": "Cuaderno de Da Vinci: tinta ferrogálica, rayado de zurdo, despieces",
+  "sirve": "inventos, ingeniería, ideas",
+  "notas": "escritura espejo decorativa"
+ },
+ {
+  "slug": "silhouette",
+  "modulo": "silhouette",
+  "clase": "Silhouette",
+  "nombre": "Silhouette",
+  "ejemplos": [
+   "silhouette_family.py"
+  ],
+  "desc": "Silueta de papel negro recortado con marco oval dorado",
+  "sirve": "retratos, familia, vintage",
+  "notas": "paleta fija negro/dorado"
+ },
+ {
+  "slug": "letterpress",
+  "modulo": "letterpress",
+  "clase": "Letterpress",
+  "nombre": "Letterpress poster",
+  "ejemplos": [
+   "letterpress_circus.py"
+  ],
+  "desc": "Afiche tipográfico de tipos de madera en rojo y negro con grabado",
+  "sirve": "anuncios, eventos, retro",
+  "notas": "paleta fija rojo/negro"
+ },
+ {
+  "slug": "constructivism",
+  "modulo": "constructivism",
+  "clase": "Constructivism",
+  "nombre": "Soviet constructivism",
+  "ejemplos": [
+   "constructivism_radio.py"
+  ],
+  "desc": "Constructivismo soviético: rojo y negro, diagonales, fotomontaje",
+  "sirve": "arengas, movilización, comunicación fuerte",
+  "notas": "paleta fija rojo/negro; tipografía cirílica decorativa"
+ },
+ {
+  "slug": "artdeco",
+  "modulo": "artdeco",
+  "clase": "ArtDeco",
+  "nombre": "Art Deco",
+  "ejemplos": [
+   "artdeco_express.py"
+  ],
+  "desc": "Art Déco años 30: aerógrafo, rayos alternos, rascacielos escalonados, letra dorada",
+  "sirve": "lujo, viajes, celebración",
+  "notas": ""
+ },
+ {
+  "slug": "comic",
+  "modulo": "comic",
+  "clase": "ComicCover",
+  "nombre": "Golden-age comic",
+  "ejemplos": [
+   "comic_rocket.py"
+  ],
+  "desc": "Cómic de la edad de oro: tinta de pincel, trama Ben-Day, cuatro tintas desfasadas",
+  "sirve": "aventura, humor, acción",
+  "notas": ""
+ },
+ {
+  "slug": "popart",
+  "modulo": "popart",
+  "clase": "PopSilkscreen",
+  "nombre": "Pop silkscreen",
+  "ejemplos": [
+   "popart_cat_moods.py"
+  ],
+  "desc": "Pop art serigrafiado: paneles de color plano y placa negra corrida",
+  "sirve": "retratos, emociones, marketing",
+  "notas": "paneles en grilla"
+ },
+ {
+  "slug": "lineprinter",
+  "modulo": "lineprinter",
+  "clase": "LinePrinter",
+  "nombre": "ASCII art (line printer)",
+  "ejemplos": [
+   "lineprinter_launch.py"
+  ],
+  "desc": "Arte ASCII de impresora de líneas en papel continuo",
+  "sirve": "tecnología retro, datos, humor geek",
+  "notas": "todo en caracteres"
+ },
+ {
+  "slug": "lowpoly",
+  "modulo": "lowpoly",
+  "clase": "LowPoly",
+  "nombre": "Low poly (1999 3D)",
+  "ejemplos": [
+   "lowpoly_canyon.py"
+  ],
+  "desc": "Low poly 1999: facetas planas, niebla, tramado de 15 bits",
+  "sirve": "gaming, tecnología, viajes",
+  "notas": "framebuffer fijo 384×216"
+ },
+ {
+  "slug": "stencil",
+  "modulo": "stencil",
+  "clase": "Stencil",
+  "nombre": "Stencil graffiti",
+  "ejemplos": [
+   "stencil_kite.py"
+  ],
+  "desc": "Graffiti de esténcil sobre hormigón: capas de spray y chorreados",
+  "sirve": "urbano, juventud, protesta",
+  "notas": ""
+ },
+ {
+  "slug": "patch",
+  "modulo": "patch",
+  "clase": "Patch",
+  "nombre": "Embroidered patches",
+  "ejemplos": [
+   "patch_camping.py"
+  ],
+  "desc": "Parche bordado sobre jean: relleno, satén y bordes",
+  "sirve": "marcas, insignias, aventura",
+  "notas": ""
+ },
+ {
+  "slug": "blueprint",
+  "modulo": "blueprint",
+  "clase": "Blueprint",
+  "nombre": "Blueprint",
+  "ejemplos": [
+   "blueprint_lighthouse.py"
+  ],
+  "desc": "Plano técnico en blueprint: tinta blanca sobre azul, cotas",
+  "sirve": "ingeniería, procesos, arquitectura",
+  "notas": "paleta fija azul; título en chino (cjk_font)"
+ },
+ {
+  "slug": "crayon",
+  "modulo": "crayon",
+  "clase": "Crayon",
+  "nombre": "Children's crayon",
+  "ejemplos": [
+   "crayon_picnic.py"
+  ],
+  "desc": "Dibujo infantil con crayones sobre papel rugoso",
+  "sirve": "infancia, pediatría, ternura",
+  "notas": "se ve hecho por un chico; título en chino (cjk_font)"
+ },
+ {
+  "slug": "crt",
+  "modulo": "crt",
+  "clase": "CRTTerminal",
+  "nombre": "Green-screen CRT terminal",
+  "ejemplos": [
+   "crt_weather.py"
+  ],
+  "desc": "Terminal CRT de fósforo verde con caracteres y barrido",
+  "sirve": "tecnología, datos, hackers",
+  "notas": "grilla de caracteres 120×36; oscuro"
+ },
+ {
+  "slug": "thermal",
+  "modulo": "thermal",
+  "clase": "Thermal",
+  "nombre": "Thermal camera",
+  "ejemplos": [
+   "thermal_kitchen.py"
+  ],
+  "desc": "Cámara térmica: campo de temperaturas en falso color",
+  "sirve": "salud, cuerpo, calor/frío, ciencia",
+  "notas": "paleta fija térmica"
+ },
+ {
+  "slug": "delft",
+  "modulo": "delft",
+  "clase": "DelftTile",
+  "nombre": "Delft tiles",
+  "ejemplos": [
+   "delft_canal.py"
+  ],
+  "desc": "Azulejos de Delft: azul cobalto pintado a mano sobre esmalte",
+  "sirve": "tradición, hogar, Holanda",
+  "notas": "paleta fija azul"
+ },
+ {
+  "slug": "cave",
+  "modulo": "cave",
+  "clase": "CavePainting",
+  "nombre": "Cave painting (ochre)",
+  "ejemplos": [
+   "cave_hunt.py"
+  ],
+  "desc": "Pintura rupestre con ocre a la luz del fuego, manos sopladas",
+  "sirve": "origen, historia, instinto",
+  "notas": "oscuro; lento"
+ },
+ {
+  "slug": "macpaint",
+  "modulo": "macpaint",
+  "clase": "MacPaint",
+  "nombre": "1-bit paint program",
+  "ejemplos": [
+   "macpaint_garden.py"
+  ],
+  "desc": "Programa de dibujo de 1 bit (1984): blanco y negro con tramas 8×8",
+  "sirve": "tecnología retro, humor",
+  "notas": "1 bit, pantalla fija 640×360"
+ },
+ {
+  "slug": "blackfigure",
+  "modulo": "blackfigure",
+  "clase": "BlackFigure",
+  "nombre": "Greek black-figure vase",
+  "ejemplos": [
+   "blackfigure_games.py"
+  ],
+  "desc": "Vaso griego de figuras negras: siluetas incisas y frisos",
+  "sirve": "historia, mitos, deporte",
+  "notas": "paleta fija negro/terracota"
+ },
+ {
+  "slug": "graphite",
+  "modulo": "graphite",
+  "clase": "Graphite",
+  "nombre": "Graphite pencil",
+  "ejemplos": [
+   "graphite_bicycle.py"
+  ],
+  "desc": "Grafito: rayado, difumino, borrador y bordes en línea",
+  "sirve": "retratos, objetos, reflexión",
+  "notas": "monocromo"
+ },
+ {
+  "slug": "xray",
+  "modulo": "xray",
+  "clase": "XRay",
+  "nombre": "X-ray",
+  "ejemplos": [
+   "xray_luggage.py"
+  ],
+  "desc": "Radiografía/rayos X: contornos brillantes y falso color",
+  "sirve": "salud, cuerpo, seguridad",
+  "notas": "paleta fija"
+ },
+ {
+  "slug": "rubberhose",
+  "modulo": "rubberhose",
+  "clase": "RubberHose",
+  "nombre": "1930s rubber hose",
+  "ejemplos": [
+   "rubberhose_morning.py"
+  ],
+  "desc": "Animación años 30 \"rubber hose\" en blanco y negro con guantes y ojos de pastel",
+  "sirve": "humor, nostalgia",
+  "notas": "monocromo; personajes cartoon"
+ },
+ {
+  "slug": "linocut",
+  "modulo": "linocut",
+  "clase": "Linocut",
+  "nombre": "Linocut",
+  "ejemplos": [
+   "linocut_snowy_village.py"
+  ],
+  "desc": "Linograbado en blanco y negro (talla sustractiva, entintado irregular)",
+  "sirve": "relatos, invierno, comunidad",
+  "notas": "solo negro/blanco (+ alguna tinta)"
+ },
+ {
+  "slug": "vhs",
+  "modulo": "vhs",
+  "clase": "VHSCamcorder",
+  "nombre": "VHS home video",
+  "ejemplos": [
+   "vhs_birthday.py"
+  ],
+  "desc": "Video casero VHS: luz de tungsteno, sangrado de color, REC",
+  "sirve": "recuerdos, familia, nostalgia",
+  "notas": "efecto de video (no ilustración pura)"
+ },
+ {
+  "slug": "flatvector",
+  "modulo": "flatvector",
+  "clase": "FlatVector",
+  "nombre": "Flat vector",
+  "ejemplos": [
+   "flatvector_night_camp.py"
+  ],
+  "desc": "Vector plano: formas geométricas en capas, siete colores, sin contornos",
+  "sirve": "explicativos, tecnología, paisajes simples",
+  "notas": "rápido; se adapta a la paleta de marca"
+ },
+ {
+  "slug": "storybook",
+  "modulo": "storybook",
+  "clase": "Storybook",
+  "nombre": "Storybook animation",
+  "ejemplos": [
+   "storybook_acorn.py"
+  ],
+  "desc": "Animación de cuento: personaje que se aplasta y estira, escenario que se dibuja solo",
+  "sirve": "cuentos, infancia, narración",
+  "notas": "animación propia de personajes (muy infantil)"
+ },
+ {
+  "slug": "ballpoint",
+  "modulo": "ballpoint",
+  "clase": "Ballpoint",
+  "nombre": "Ballpoint doodle",
+  "ejemplos": [
+   "ballpoint_board_game.py"
+  ],
+  "desc": "Garabato con birome azul y roja, manchas, lápiz de color, dibujos al margen",
+  "sirve": "estudio, ideas, humor",
+  "notas": ""
+ },
+ {
+  "slug": "overlay",
+  "modulo": "overlay",
+  "clase": "Overlay",
+  "nombre": "Overlay sheets (tracing paper on a light box)",
+  "ejemplos": [
+   "overlay_city_map.py"
+  ],
+  "desc": "Hojas de calco superpuestas sobre caja de luz",
+  "sirve": "mapas, capas de información, procesos",
+  "notas": ""
+ },
+ {
+  "slug": "pastelui",
+  "modulo": "pastelui",
+  "clase": "PastelUI",
+  "nombre": "Pastel UI (product-film interface)",
+  "ejemplos": [
+   "pastelui_packing.py"
+  ],
+  "desc": "Interfaz pastel de película de producto: ventanas, chips, tildes",
+  "sirve": "apps, checklists, producto",
+  "notas": "es interfaz, no ilustración"
+ },
+ {
+  "slug": "grading",
+  "modulo": "grading",
+  "clase": "Grading",
+  "nombre": "Exam grading (an answer sheet marked in red)",
+  "ejemplos": [
+   "grading_math_quiz.py"
+  ],
+  "desc": "Hoja de examen corregida en rojo",
+  "sirve": "educación, errores, evaluación",
+  "notas": "texto de formulario inventado"
+ },
+ {
+  "slug": "shadowpuppet",
+  "modulo": "shadowpuppet",
+  "clase": "ShadowPuppet",
+  "nombre": "Shadow puppetry (皮影戏)",
+  "ejemplos": [
+   "shadowpuppet_cuju.py"
+  ],
+  "desc": "Teatro de sombras chino con cuero teñido a contraluz",
+  "sirve": "narración, tradición, cuentos",
+  "notas": "título en chino (cjk_font); oscuro"
+ },
+ {
+  "slug": "penwash",
+  "modulo": "penwash",
+  "clase": "PenWash",
+  "nombre": "Pen & wash (钢笔淡彩)",
+  "ejemplos": [
+   "penwash_neighbours.py"
+  ],
+  "desc": "Lápiz y acuarela: tarjetas de croquis con trazo fino y aguada suelta",
+  "sirve": "retratos, barrio, vida cotidiana",
+  "notas": "fotografía tarjetas sobre una mesa"
+ },
+ {
+  "slug": "gouache",
+  "modulo": "gouache",
+  "clase": "GouachePortrait",
+  "nombre": "Retro gouache (复古水粉)",
+  "ejemplos": [
+   "gouache_rainy_day.py"
+  ],
+  "desc": "Gouache retro: retratos de personajes de libro ilustrado",
+  "sirve": "personajes, cuentos, calidez",
+  "notas": "orientado a retratos de cuerpo medio"
+ },
+ {
+  "slug": "bluebook",
+  "modulo": "bluebook",
+  "clase": "BlueBook",
+  "nombre": "Blue picture book (蓝调绘本)",
+  "ejemplos": [
+   "bluebook_shared_umbrella.py"
+  ],
+  "desc": "Libro ilustrado azul: tres azules, tinta negra y toques de coral",
+  "sirve": "cuentos, ternura, lluvia",
+  "notas": "paleta fija (tres azules + acentos)"
+ },
+ {
+  "slug": "jiangnan",
+  "modulo": "jiangnan",
+  "clase": "JiangnanGarden",
+  "nombre": "Jiangnan garden (江南园林)",
+  "ejemplos": [
+   "jiangnan_spring_water.py"
+  ],
+  "desc": "Jardín de Jiangnan en gouache digital: agua, puentes, sauces",
+  "sirve": "paisaje, calma, Asia",
+  "notas": "título en chino (cjk_font); lento-medio"
+ },
+ {
+  "slug": "drybrush",
+  "modulo": "drybrush",
+  "clase": "DryBrushBlocks",
+  "nombre": "Dry-brush blocks (干刷色块)",
+  "ejemplos": [
+   "drybrush_noodle_counter.py"
+  ],
+  "desc": "Bloques de pincel seco estilo afiche de mediados de siglo, paleta limitada",
+  "sirve": "retratos, gastronomía, editorial",
+  "notas": "paleta fija (verdes, teal, crema)"
+ },
+ {
+  "slug": "twilight",
+  "modulo": "twilight",
+  "clase": "TwilightStorybook",
+  "nombre": "Twilight storybook (暮色微缩绘本)",
+  "ejemplos": [
+   "twilight_paper_kite.py"
+  ],
+  "desc": "Cuento al atardecer con miniaturas, cielo de seis tonos",
+  "sirve": "cuentos, sueños, transición día/noche",
+  "notas": "formato propio 20:11"
+ },
+ {
+  "slug": "nocturne",
+  "modulo": "nocturne",
+  "clase": "Nocturne",
+  "nombre": "Hatched nocturne (排线夜景)",
+  "ejemplos": [
+   "nocturne_lava_sea.py"
+  ],
+  "desc": "Nocturno de trazos cortos direccionales (pastel/lápiz)",
+  "sirve": "noche, calma, paisajes",
+  "notas": "oscuro"
+ },
+ {
+  "slug": "obsidianui",
+  "modulo": "obsidianui",
+  "clase": "ObsidianUI",
+  "nombre": "Obsidian UI (笔记应用界面)",
+  "ejemplos": [
+   "obsidianui_reading_notes.py"
+  ],
+  "desc": "Interfaz de app de notas oscura (estilo Obsidian)",
+  "sirve": "productividad, notas, apps",
+  "notas": "es interfaz; oscuro"
+ },
+ {
+  "slug": "canvasboard",
+  "modulo": "canvasboard",
+  "clase": "CanvasBoard",
+  "nombre": "Canvas board (白板卡片)",
+  "ejemplos": [
+   "canvasboard_moving_plan.py"
+  ],
+  "desc": "Tablero de tarjetas de app de notas (vista canvas)",
+  "sirve": "planificación, procesos, mapas mentales",
+  "notas": "es interfaz; oscuro"
+ },
+ {
+  "slug": "flexoki",
+  "modulo": "flexoki",
+  "clase": "FlexokiPaper",
+  "nombre": "Flexoki paper (Flexoki 纸面)",
+  "ejemplos": [
+   "flexoki_pour_over.py"
+  ],
+  "desc": "Hoja explicativa con paleta Flexoki: papel cálido, diagramas",
+  "sirve": "explicativos técnicos, procesos",
+  "notas": "paleta fija Flexoki"
+ },
+ {
+  "slug": "pencilbook",
+  "modulo": "pencilbook",
+  "clase": "PencilStorybook",
+  "nombre": "Warm pencil storybook (暖调彩铅绘本)",
+  "ejemplos": [
+   "pencilbook_tortoise_crossing.py"
+  ],
+  "desc": "Cuento en lápiz de color cálido sobre papel con grano",
+  "sirve": "cuentos, ternura, infancia",
+  "notas": "formato y paleta cálidos"
+ },
+ {
+  "slug": "colortown",
+  "modulo": "colortown",
+  "clase": "ColorTown",
+  "nombre": "Colour town (彩色小镇)",
+  "ejemplos": [
+   "colortown_festival_steps.py"
+  ],
+  "desc": "Pueblo colorido en gouache con línea fina, casas apiladas",
+  "sirve": "comunidad, alegría, viajes",
+  "notas": "formato propio 3:4; muchos detalles"
+ },
+ {
+  "slug": "pastelvignette",
+  "modulo": "pastelvignette",
+  "clase": "PastelVignette",
+  "nombre": "Pastel vignette (色粉小像)",
+  "ejemplos": [
+   "pastelvignette_marmalade_scarf.py"
+  ],
+  "desc": "Viñeta en pastel tiza: persona y mascota sobre blanco",
+  "sirve": "retratos, mascotas, ternura",
+  "notas": ""
+ },
+ {
+  "slug": "poetichalloween",
+  "modulo": "poetichalloween",
+  "clase": "PoeticHalloween",
+  "nombre": "Poetic Halloween (诗意万圣夜)",
+  "ejemplos": [
+   "poetichalloween_ghost_jar.py"
+  ],
+  "desc": "Retrato poético de Halloween en gouache sobre fondo oscuro",
+  "sirve": "otoño, melancolía",
+  "notas": "oscuro"
+ },
+ {
+  "slug": "oilpastel",
+  "modulo": "oilpastel",
+  "clase": "OilPastel",
+  "nombre": "Oil-pastel portrait (油画棒肖像)",
+  "ejemplos": [
+   "oilpastel_warm_cup.py"
+  ],
+  "desc": "Retrato con óleo pastel (crayón de cera) sobre papel blanco, como viñeta",
+  "sirve": "retratos, calidez, bienestar",
+  "notas": ""
+ },
+ {
+  "slug": "sketchbook",
+  "modulo": "sketchbook",
+  "clase": "Sketchbook",
+  "nombre": "Sketchbook doodle (手账线描)",
+  "ejemplos": [
+   "sketchbook_kite_day.py",
+   "sketchbook_reading_hour.py"
+  ],
+  "desc": "Página de cuaderno de bocetos: línea suelta, mucho blanco",
+  "sirve": "ideas, vida cotidiana, minimalismo",
+  "notas": ""
+ },
+ {
+  "slug": "spotillo",
+  "modulo": "spotillo",
+  "clase": "SpotIllustration",
+  "nombre": "Flat spot illustration (日系扁平小插画)",
+  "ejemplos": [
+   "spotillo_rainy_saturday.py"
+  ],
+  "desc": "Mini ilustraciones planas estilo japonés de la vida cotidiana",
+  "sirve": "rutinas, hábitos, explicativos amables",
+  "notas": "viñetas sueltas sobre blanco"
+ },
+ {
+  "slug": "grainbook",
+  "modulo": "grainbook",
+  "clase": "GrainBook",
+  "nombre": "Grainy picture book (颗粒童书)",
+  "ejemplos": [
+   "grainbook_duck_pond.py",
+   "grainbook_snow_walk.py"
+  ],
+  "desc": "Libro infantil granulado de mediados de siglo, paleta saturada",
+  "sirve": "cuentos, infancia, invierno",
+  "notas": "paleta saturada"
+ },
+ {
+  "slug": "dreamhills",
+  "modulo": "dreamhills",
+  "clase": "DreamHills",
+  "nombre": "Dreamy hills (柔光草丘)",
+  "ejemplos": [
+   "dreamhills_long_walk.py"
+  ],
+  "desc": "Colinas suaves de ensueño con una persona diminuta",
+  "sirve": "calma, camino, metas",
+  "notas": "formato propio 1:2"
+ },
+ {
+  "slug": "sunlitgreen",
+  "modulo": "sunlitgreen",
+  "clase": "SunlitGreen",
+  "nombre": "Sunlit greenery (夏日光绿)",
+  "ejemplos": [
+   "sunlitgreen_stream_steps.py",
+   "sunlitgreen_window_seat.py"
+  ],
+  "desc": "Verde de verano a pleno sol, estilo fondo de anime/gouache digital",
+  "sirve": "calma, naturaleza, hogar",
+  "notas": "formato propio 9:16; lento-medio"
+ }
+]

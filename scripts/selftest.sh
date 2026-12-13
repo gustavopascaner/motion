@@ -67,4 +67,33 @@ HOME="$T/home" node "$SK/scripts/libre.js" stills "$L" --at=1,3,8 > "$T/l7.txt" 
 if ! grep -q '✗' "$T/l7.txt" && grep -q 'casi quieto' "$T/l7.txt" && grep -q 'texto chico' "$T/l7.txt" && ! grep -q 'casi quieto.*de 0\.' "$T/l7.txt"; then ok "modo libre: kit de papel/trazo/cámara y avisos de dirección"
 else bad "modo libre: kit nuevo o avisos de dirección"; cat "$T/l7.txt"; fi
 
+# 8 · motor dibujo: lista de estilos, pintar con caché y stills con una escena mínima (estilo editorial)
+for f in "$SK"/dibujo/*.py; do "$PY" -I -c "import ast,sys;ast.parse(open(sys.argv[1],encoding='utf-8').read().replace('<MODULO>','m').replace('<CLASE>','C'))" "$f" || bad "sintaxis $f"; done
+[ "$("$PY" -I "$SK/scripts/dibujo.py" estilos | grep -c 'lib/')" = 83 ] && ok "motor dibujo: 83 estilos en el índice" || bad "motor dibujo: el índice no tiene 83 estilos"
+D="$T/dibujo"; mkdir -p "$D"; cp "$W/words.json" "$D/"; sed 's/"brand":"editorial"/"brand":"editorial","modo":"dibujo","estilo":"editorial"/' "$W/config.json" > "$D/config.json"
+cat > "$D/escenas.py" <<'PYE'
+from kit import *
+from editorial import Editorial
+tratamiento(idea='prueba', mundo='un sol', estilo='editorial', huella='prueba / 1 escena')
+def lienzo():
+    return Editorial(CW, CH, seed=7, stock=COL['light'])
+s1 = escena('s1', 0, cam=((1.0, 0, 10), (1.05, 0, -20)), tono='light')
+@s1.fondo
+def _(c):
+    c.fill(c.rrect(*px(140, 1300), *px(940, 1500), 30), COL['dark'])
+    c.stage('piso')
+@s1.capa('sol', prof=1.1, pivote=(540, 800), balanceo=(1.2, 3.0, 0))
+def _(c):
+    m = c.circle(*px(540, 800), 220)
+    c.fill(m, COL['accent']); c.stage('plano')
+    c.halftone(m, COL['dark'])
+s1.pintando('fondo', 0.0, 0.8)
+s1.pintando('sol', B('b01').s, B('b01').e)
+s1.rotulo('prueba', B('b02').s, y=330, fuente='display', size=120)
+sfx('pop', B('b02').s)
+PYE
+if HOME="$T/home" "$PY" -I "$SK/scripts/dibujo.py" pintar "$D" > "$T/d1.txt" 2>&1 && HOME="$T/home" "$PY" -I "$SK/scripts/dibujo.py" stills "$D" --at=1,4 > "$T/d2.txt" 2>&1 && [ -s "$D/sheet.jpg" ] && ! grep -q '✗' "$T/d2.txt" \
+   && HOME="$T/home" "$PY" -I "$SK/scripts/dibujo.py" pintar "$D" 2>&1 | grep -qi 'cach'; then ok "motor dibujo: pintar (con caché) y stills"
+else bad "motor dibujo: pintar/stills"; cat "$T/d1.txt" "$T/d2.txt"; fi
+
 echo; [ $fail = 0 ] && echo "Todo bien ✓" || echo "Hay fallas ✗"; exit $fail
