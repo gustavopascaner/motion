@@ -96,4 +96,10 @@ if HOME="$T/home" "$PY" -I "$SK/scripts/dibujo.py" pintar "$D" > "$T/d1.txt" 2>&
    && HOME="$T/home" "$PY" -I "$SK/scripts/dibujo.py" pintar "$D" 2>&1 | grep -qi 'cach'; then ok "motor dibujo: pintar (con caché) y stills"
 else bad "motor dibujo: pintar/stills"; cat "$T/d1.txt" "$T/d2.txt"; fi
 
+# 9 · motor bang: plantilla + kit cargan sin error y stills arma la hoja
+node --check "$SK/bang/kit.js" 2>/dev/null || bad "sintaxis bang/kit.js"
+G="$T/bang"; mkdir -p "$G"; cp "$W/words.json" "$G/"; sed 's/"brand":"editorial"/"brand":"editorial","modo":"bang"/' "$W/config.json" > "$G/config.json"
+if HOME="$T/home" node "$SK/scripts/bang.js" init "$G" > "$T/b1.txt" 2>&1 && HOME="$T/home" node "$SK/scripts/bang.js" stills "$G" --at=1,4 > "$T/b2.txt" 2>&1 && [ -s "$G/sheet.jpg" ] && ! grep -q '✗' "$T/b2.txt"; then ok "motor bang: init y stills"
+else bad "motor bang: init/stills"; cat "$T/b1.txt" "$T/b2.txt"; fi
+
 echo; [ $fail = 0 ] && echo "Todo bien ✓" || echo "Hay fallas ✗"; exit $fail
