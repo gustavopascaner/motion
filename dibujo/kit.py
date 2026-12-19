@@ -594,7 +594,7 @@ def _font_file(kind):
     key = {'acento': 'accent', 'display': 'display', 'body': 'body', 'bold': 'body', 'mono': 'mono'}.get(kind, kind)
     f = F.get(key) or F.get('display') or F.get('body')
     files = f.get('files', [])
-    want = '700' if kind == 'bold' else '400'
+    want = '700' if kind == 'bold' else str(f.get('weight', 400)) if kind == 'display' else '400'     # los títulos van en el peso de la marca
     pick = next((x for x in files if str(x.get('weight')) == want), files[-1] if kind == 'bold' else files[0])
     p = pick['file']
     return p if os.path.isabs(p) else os.path.join(BDIR, p), bool(f.get('upper')) and kind == 'display'
